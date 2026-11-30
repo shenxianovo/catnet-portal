@@ -3,142 +3,384 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Catnet · shenxianovo</title>
-<meta name="description" content="shenxianovo 的小网络和自托管服务入口。">
+<title>Catnet · pwq.cat</title>
+<meta name="description" content="个人 Tailnet，跑了些小玩意">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.jpg">
 <style>
-:root {
-  --stripe-a: #e2eedb;
-  --stripe-b: #ecf4e7;
-  --card: rgba(255, 255, 255, 0.78);
-  --card-hover: rgba(255, 255, 255, 0.95);
-  --text: #182338;
-  --muted: #4f5a6c;
-  --faint: #677184;
-  --accent: #3d7a34;
-  --accent-soft: rgba(61, 122, 52, 0.12);
-  --line: rgba(24, 35, 56, 0.08);
-  --ring: #fff;
-  --shadow: 0 1px 2px rgba(24, 35, 56, 0.06), 0 4px 16px rgba(24, 35, 56, 0.05);
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/google-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('fonts/google-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Google Sans Code';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('fonts/google-sans-code-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #f8faf6;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-hover: rgba(255, 255, 255, 0.98);
+  --text: #16202a;
+  --muted: #52606d;
+  --faint: #758391;
+  --accent: #478a3b;
+  --accent-bright: #6baf5b;
+  --accent-soft: rgba(107, 175, 91, 0.13);
+  --border: rgba(22, 32, 42, 0.08);
+  --border-hover: rgba(71, 138, 59, 0.34);
+  --shadow: 0 2px 10px rgba(22, 32, 42, 0.04), 0 1px 2px rgba(22, 32, 42, 0.03);
+  --shadow-hover: 0 10px 28px rgba(71, 138, 59, 0.10), 0 2px 6px rgba(22, 32, 42, 0.04);
+  --glow-1: radial-gradient(640px 460px at 84% 8%, rgba(143, 209, 138, 0.32), rgba(143, 209, 138, 0) 70%);
+  --glow-2: radial-gradient(560px 440px at 10% 88%, rgba(191, 230, 176, 0.28), rgba(191, 230, 176, 0) 70%);
+  --font-sans: 'Google Sans', "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --stripe-a: #141b16;
-    --stripe-b: #18211a;
-    --card: rgba(30, 38, 33, 0.82);
-    --card-hover: rgba(40, 50, 44, 0.95);
-    --text: #e4ebe2;
-    --muted: #b0bbad;
-    --faint: #95a192;
-    --accent: #8fcf7f;
-    --accent-soft: rgba(143, 207, 127, 0.14);
-    --line: rgba(255, 255, 255, 0.07);
-    --ring: #2a352d;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+    --bg: #131915;
+    --surface: rgba(28, 36, 31, 0.78);
+    --surface-hover: rgba(36, 46, 40, 0.96);
+    --text: #edf3ec;
+    --muted: #a6b4a7;
+    --faint: #7c8c7e;
+    --accent: #8ad07e;
+    --accent-bright: #8ad07e;
+    --accent-soft: rgba(138, 208, 126, 0.14);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(138, 208, 126, 0.36);
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.38);
+    --glow-1: radial-gradient(640px 460px at 84% 8%, rgba(107, 175, 91, 0.16), rgba(107, 175, 91, 0) 70%);
+    --glow-2: radial-gradient(560px 440px at 10% 88%, rgba(79, 143, 67, 0.12), rgba(79, 143, 67, 0) 70%);
   }
 }
+
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  background: repeating-linear-gradient(-45deg, var(--stripe-a) 0 24px, var(--stripe-b) 24px 48px);
+  font: 15px/1.65 var(--font-sans);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  background: transparent;
 }
 :lang(ja) body, body:lang(ja) {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "PingFang SC", sans-serif;
+  font-family: 'Google Sans', "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", "PingFang SC", sans-serif;
 }
+
+/* Fixed viewport backdrop — never shifts when content height changes across languages */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image: var(--glow-1), var(--glow-2);
+}
+
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+.domain-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.domain-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
 
 .lang {
-  position: absolute; top: 16px; right: 20px;
-  display: flex; gap: 2px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 .lang button {
-  border: 0; background: none; color: var(--muted);
-  font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
 }
 .lang button:hover { color: var(--text); }
-.lang button[aria-pressed="true"] { background: var(--card-hover); color: var(--text); font-weight: 600; box-shadow: var(--shadow); }
+.lang button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
 
-main { max-width: 760px; margin: 0 auto; padding: 72px 20px 32px; }
-
-.hero { text-align: center; margin-bottom: 32px; }
+.hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 44px;
+}
 .avatar {
-  width: 168px; height: 168px; border-radius: 50%;
-  border: 5px solid var(--ring); box-shadow: var(--shadow);
-  display: block; margin: 0 auto 22px; object-fit: cover;
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(71, 138, 59, 0.14);
 }
-h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; letter-spacing: 0.01em; }
-.tagline { margin: 0 auto; max-width: 34em; color: var(--muted); }
+.hero-body { min-width: 0; }
+.hero-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.handle {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.tagline {
+  margin: 0 0 16px;
+  max-width: 40em;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.ext-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ext-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.ext-links a:hover {
+  color: var(--accent);
+  border-color: var(--border-hover);
+  background: var(--surface-hover);
+}
+.ext-links svg.i { width: 15px; height: 15px; }
 
-.card {
-  background: var(--card);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  border-radius: 10px; box-shadow: var(--shadow);
+.section + .section { margin-top: 34px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding: 0 2px;
+}
+.section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.section-head h2 svg.i { width: 15px; height: 15px; color: var(--accent); }
+.section-head .note {
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.svc {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+.svc:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-hover);
+}
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.svc-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.svc-go {
+  width: 16px;
+  height: 16px;
+  color: var(--faint);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.svc:hover .svc-go {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+.svc-name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.svc-host {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--faint);
+  margin-bottom: 8px;
+}
+.svc-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-top: auto;
 }
 
-.group + .group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
-.group-head {
-  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px;
-  margin: 0 0 8px;
+footer {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--faint);
 }
-.group-head h2 { font-size: 15px; margin: 0; display: flex; align-items: center; gap: 6px; }
-.group-head h2 svg.i { width: 15px; height: 15px; color: var(--muted); }
-.group-head .note { font-size: 13px; color: var(--faint); }
-
-.services { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; list-style: none; margin: 0; padding: 0; }
-.services a {
-  display: grid; grid-template-columns: 38px 1fr 14px; gap: 12px; align-items: start;
-  padding: 10px; margin: 0 -10px; border-radius: 8px;
-  transition: background 0.15s;
+.ca-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--faint);
+  cursor: pointer;
+  transition: color 0.15s;
 }
-.services a:hover, .services a:active { background: var(--card-hover); }
-.services .ico {
-  width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--accent-soft); color: var(--accent);
+.ca-btn:hover { color: var(--accent); }
+
+@media (max-width: 780px) {
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.services .name { font-weight: 600; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.services .host { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--faint); font-weight: 400; }
-.services .desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.5; }
-.services svg.go { width: 14px; height: 14px; margin-top: 5px; color: var(--faint); }
-.services a:hover svg.go { color: var(--accent); }
-
-.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 24px 0 0; padding: 0 14px; list-style: none; }
-.links a {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--card); border-radius: 6px; box-shadow: var(--shadow);
-  padding: 7px 10px; font-size: 14px;
-  transition: background 0.15s;
-}
-.links a:hover, .links a:active { background: var(--card-hover); }
-.links svg.i { width: 16px; height: 16px; }
-
-footer { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.6; padding: 36px 20px 40px; }
-footer p { margin: 0; }
-
-@media (max-width: 640px) {
-  .lang { position: static; justify-content: center; padding-top: 12px; flex-wrap: wrap; }
-  main { padding-top: 20px; }
-  .hero { margin-bottom: 24px; }
-  .avatar { width: 104px; height: 104px; border-width: 4px; margin-bottom: 16px; }
-  h1 { font-size: 28px; }
-  .tagline { font-size: 14px; }
-  .services { grid-template-columns: 1fr; }
-  .links { padding: 0; gap: 8px; }
+@media (max-width: 600px) {
+  .wrap { padding: 18px 16px 44px; }
+  .topbar { gap: 8px; margin-bottom: 28px; }
+  .domain-pill { padding: 4px 10px; gap: 6px; font-size: 12px; white-space: nowrap; }
+  .lang { padding: 2px; gap: 1px; flex-wrap: nowrap; }
+  .lang button { padding: 4px 7.5px; font-size: 12px; white-space: nowrap; }
+  .hero { flex-direction: column; gap: 16px; margin-bottom: 32px; }
+  .avatar { width: 68px; height: 68px; border-radius: 20px; }
+  h1 { font-size: 30px; }
+  .grid-3, .grid-2 { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-8-2"/></symbol>
+  <symbol id="i-x" viewBox="-1 -1 26 26"><path fill="currentColor" stroke="none" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></symbol>
@@ -151,146 +393,177 @@ footer p { margin: 0; }
   <symbol id="i-go" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
 </svg>
 
-<nav class="lang" aria-label="Language">
-  <button type="button" data-lang="zh-CN">中文</button>
-  <button type="button" data-lang="ja">日本語</button>
-  <button type="button" data-lang="en">English</button>
-  <button type="button" data-lang="ca">Català</button>
-</nav>
+<div class="wrap">
+  <div class="topbar">
+    <div class="domain-pill">
+      <span class="domain-dot" aria-hidden="true"></span>
+      <span>pwq.cat</span>
+    </div>
+    <nav class="lang" aria-label="Language">
+      <button type="button" data-lang="zh-CN">中文</button>
+      <button type="button" data-lang="ja">日本語</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="ca">Català</button>
+    </nav>
+  </div>
 
-<main>
   <header class="hero">
-    <img class="avatar" src="avatar.jpg" alt="" width="168" height="168">
-    <h1>Catnet</h1>
-    <p class="tagline" data-t="tagline">shenxianovo 的小网络。几台云主机和家里的 Mac 用 Tailnet 连在一起，跑着下面这些服务。</p>
+    <img class="avatar" src="avatar.jpg" alt="shenxianovo" width="84" height="84">
+    <div class="hero-body">
+      <div class="hero-title">
+        <h1>Catnet</h1>
+        <span class="handle">@shenxianovo</span>
+      </div>
+      <p class="tagline" data-t="tagline">个人 Tailnet，跑了些小玩意</p>
+      <ul class="ext-links">
+        <li><a href="https://github.com/shenxianovo"><svg class="i"><use href="#i-github"/></svg>GitHub</a></li>
+        <li><a href="https://x.com/shenxianovo"><svg class="i"><use href="#i-x"/></svg>X</a></li>
+        <li><a href="mailto:shenxianovo@outlook.com"><svg class="i"><use href="#i-mail"/></svg><span data-t="mail">邮箱</span></a></li>
+      </ul>
+    </div>
   </header>
 
-  <section class="card">
-    <div class="group">
-      <div class="group-head">
+  <main>
+    <section class="section">
+      <div class="section-head">
         <h2><svg class="i"><use href="#i-globe"/></svg><span data-t="public">公开</span></h2>
-        <span class="note" data-t="public_note">无需登录</span>
       </div>
-      <ul class="services">
-        <li><a href="https://home.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-home"/></svg></span>
-          <span><span class="name"><span data-t="home">个人主页</span><span class="host">home.pwq.cat</span></span>
-          <span class="desc" data-t="home_desc">关于 shenxianovo：简历、项目和歌单</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+      <ul class="grid grid-3">
+        <li><a class="svc" href="https://home.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-home"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name" data-t="home">个人主页</div>
+          <div class="svc-host">home.pwq.cat</div>
+          <div class="svc-desc" data-t="home_desc">简历、项目、歌单</div>
         </a></li>
-        <li><a href="https://status.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-activity"/></svg></span>
-          <span><span class="name"><span data-t="status">服务状态</span><span class="host">status.pwq.cat</span></span>
-          <span class="desc" data-t="status_desc">各服务的在线状态</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+        <li><a class="svc" href="https://status.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-activity"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name" data-t="status">运行状态</div>
+          <div class="svc-host">status.pwq.cat</div>
+          <div class="svc-desc" data-t="status_desc">节点与服务在线监测 (Uptime Kuma)</div>
         </a></li>
-        <li><a href="https://mado.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-card"/></svg></span>
-          <span><span class="name">Mado<span class="host">mado.pwq.cat</span></span>
-          <span class="desc" data-t="mado_desc">把各平台账号做成动态刷新的卡片图片</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+        <li><a class="svc" href="https://mado.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-card"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name">Mado</div>
+          <div class="svc-host">mado.pwq.cat</div>
+          <div class="svc-desc" data-t="mado_desc">各平台账号的动态信息卡片</div>
         </a></li>
       </ul>
-    </div>
-    <div class="group">
-      <div class="group-head">
+    </section>
+
+    <section class="section">
+      <div class="section-head">
         <h2><svg class="i"><use href="#i-lock"/></svg><span data-t="member">成员</span></h2>
-        <span class="note" data-t="member_note">需要 Catnet 账号，凭邀请码注册</span>
+        <span class="note" data-t="member_note">邀请制 · 想要账号可 DM 我</span>
       </div>
-      <ul class="services">
-        <li><a href="https://id.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-key"/></svg></span>
-          <span><span class="name"><span data-t="id">账号</span><span class="host">id.pwq.cat</span></span>
-          <span class="desc" data-t="id_desc">统一登录、密码和头像</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+      <ul class="grid grid-2">
+        <li><a class="svc" href="https://id.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-key"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name" data-t="id">账号</div>
+          <div class="svc-host">id.pwq.cat</div>
+          <div class="svc-desc" data-t="id_desc">Catnet 统一登录 (Casdoor)</div>
         </a></li>
-        <li><a href="https://monitor.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-chart"/></svg></span>
-          <span><span class="name"><span data-t="monitor">监控</span><span class="host">monitor.pwq.cat</span></span>
-          <span class="desc" data-t="monitor_desc">主机和网络的指标看板</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+        <li><a class="svc" href="https://monitor.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-chart"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name" data-t="monitor">监控</div>
+          <div class="svc-host">monitor.pwq.cat</div>
+          <div class="svc-desc" data-t="monitor_desc">服务器与网络指标 (Grafana)</div>
         </a></li>
-        <li><a href="https://drive.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-folder"/></svg></span>
-          <span><span class="name"><span data-t="drive">网盘</span><span class="host">drive.pwq.cat</span></span>
-          <span class="desc" data-t="drive_desc">共享文件</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+        <li><a class="svc" href="https://drive.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-folder"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name" data-t="drive">网盘</div>
+          <div class="svc-host">drive.pwq.cat</div>
+          <div class="svc-desc" data-t="drive_desc">共享与存档文件 (OpenList)</div>
         </a></li>
-        <li><a href="https://koe.pwq.cat">
-          <span class="ico"><svg class="i"><use href="#i-text"/></svg></span>
-          <span><span class="name">koe<span class="host">koe.pwq.cat</span></span>
-          <span class="desc" data-t="koe_desc">按 shenxianovo 的风格改写文字</span></span>
-          <svg class="i go"><use href="#i-go"/></svg>
+        <li><a class="svc" href="https://koe.pwq.cat">
+          <div class="svc-top">
+            <span class="svc-ico"><svg class="i"><use href="#i-text"/></svg></span>
+            <svg class="i svc-go"><use href="#i-go"/></svg>
+          </div>
+          <div class="svc-name">koe</div>
+          <div class="svc-host">koe.pwq.cat</div>
+          <div class="svc-desc" data-t="koe_desc">用我聊天记录炼的小模型</div>
         </a></li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <ul class="links">
-    <li><a href="https://blog.shenxianovo.com"><svg class="i"><use href="#i-book"/></svg><span data-t="blog">博客</span></a></li>
-    <li><a href="https://github.com/shenxianovo"><svg class="i"><use href="#i-github"/></svg>GitHub</a></li>
-    <li><a href="mailto:shenxianovo@outlook.com"><svg class="i"><use href="#i-mail"/></svg><span data-t="mail">邮箱</span></a></li>
-  </ul>
-</main>
-
-<footer>
-  <p>© 2026 shenxianovo</p>
-  <p lang="ca">Aquest lloc dona suport a la llengua i la cultura catalanes.</p>
-</footer>
+  <footer>
+    <span>© 2026 shenxianovo</span>
+    <button type="button" class="ca-btn" lang="ca" data-switch-ca>Disponible en català</button>
+  </footer>
+</div>
 
 <script>
 const T = {
   "zh-CN": {
-    tagline: "shenxianovo 的小网络。几台云主机和家里的 Mac 用 Tailnet 连在一起，跑着下面这些服务。",
-    public: "公开", public_note: "无需登录",
-    member: "成员", member_note: "需要 Catnet 账号，凭邀请码注册",
-    home: "个人主页", home_desc: "关于 shenxianovo：简历、项目和歌单",
-    status: "服务状态", status_desc: "各服务的在线状态",
-    mado_desc: "把各平台账号做成动态刷新的卡片图片",
-    id: "账号", id_desc: "统一登录、密码和头像",
-    monitor: "监控", monitor_desc: "主机和网络的指标看板",
-    drive: "网盘", drive_desc: "共享文件",
-    koe_desc: "按 shenxianovo 的风格改写文字",
-    blog: "博客", mail: "邮箱",
+    tagline: "个人 Tailnet，跑了些小玩意",
+    public: "公开",
+    member: "成员", member_note: "邀请制 · 想要账号可 DM 我",
+    home: "个人主页", home_desc: "简历、项目、歌单",
+    status: "运行状态", status_desc: "节点与服务在线监测 (Uptime Kuma)",
+    mado_desc: "各平台账号的动态信息卡片",
+    id: "账号", id_desc: "Catnet 统一登录 (Casdoor)",
+    monitor: "监控", monitor_desc: "服务器与网络指标 (Grafana)",
+    drive: "网盘", drive_desc: "共享与存档文件 (OpenList)",
+    koe_desc: "用我聊天记录炼的小模型",
+    mail: "邮箱",
   },
   ja: {
-    tagline: "shenxianovo の小さなネットワーク。数台のクラウドサーバーと自宅の Mac を Tailnet でつなぎ、以下のサービスを動かしています。",
-    public: "公開", public_note: "ログイン不要",
-    member: "メンバー限定", member_note: "Catnet アカウントが必要（招待コードで登録）",
-    home: "個人サイト", home_desc: "shenxianovo について：経歴・プロジェクト・カラオケ曲リスト",
-    status: "稼働状況", status_desc: "各サービスのオンライン状況",
-    mado_desc: "各プラットフォームのアカウントを自動更新のカード画像に変換",
-    id: "アカウント", id_desc: "共通ログイン・パスワードやアイコン設定",
-    monitor: "モニタリング", monitor_desc: "ホストとネットワークのダッシュボード",
-    drive: "ドライブ", drive_desc: "共有ファイル",
-    koe_desc: "shenxianovo の口調で文章を書き換える",
-    blog: "ブログ", mail: "メール",
+    tagline: "個人用 Tailnet。ちょっとしたものをいくつか動かしています。",
+    public: "公開",
+    member: "メンバー", member_note: "招待制・アカウント希望は DM で",
+    home: "個人サイト", home_desc: "経歴、プロジェクト、カラオケの持ち歌リスト",
+    status: "ステータス", status_desc: "ノードとサービスの稼働監視 (Uptime Kuma)",
+    mado_desc: "各プラットフォームの動的プロフィールカード",
+    id: "アカウント", id_desc: "Catnet 共通ログイン (Casdoor)",
+    monitor: "モニター", monitor_desc: "サーバー・ネットワーク指標 (Grafana)",
+    drive: "ドライブ", drive_desc: "共有・保管ファイル (OpenList)",
+    koe_desc: "自分のチャット履歴で学習させた小規模モデル",
+    mail: "メール",
   },
   en: {
-    tagline: "shenxianovo's little network: a few cloud servers and a Mac at home, joined into one Tailnet, running the services below.",
-    public: "Public", public_note: "No sign-in needed",
-    member: "Members", member_note: "Catnet account required · sign up with an invite code",
-    home: "Personal site", home_desc: "About shenxianovo: résumé, projects and karaoke list",
-    status: "Status", status_desc: "Live uptime for each service",
-    mado_desc: "Auto-refreshing card images for accounts across platforms",
-    id: "Account", id_desc: "Single sign-on, password and avatar",
-    monitor: "Monitoring", monitor_desc: "Host and network dashboards",
-    drive: "Drive", drive_desc: "Shared files",
-    koe_desc: "Rewrites text in shenxianovo's voice",
-    blog: "Blog", mail: "Email",
+    tagline: "Personal Tailnet running a few little things.",
+    public: "Public",
+    member: "Members", member_note: "Invite-only · DM for access",
+    home: "Homepage", home_desc: "Résumé, projects, and karaoke list",
+    status: "Status", status_desc: "Node and service uptime (Uptime Kuma)",
+    mado_desc: "Live profile cards for external accounts",
+    id: "Account", id_desc: "Catnet single sign-on (Casdoor)",
+    monitor: "Monitor", monitor_desc: "Host and network metrics (Grafana)",
+    drive: "Drive", drive_desc: "Shared and archived files (OpenList)",
+    koe_desc: "A small model fine-tuned on my chat logs",
+    mail: "Email",
   },
   ca: {
-    tagline: "La petita xarxa de shenxianovo: uns quants servidors al núvol i un Mac a casa, units en una Tailnet, fan funcionar els serveis següents.",
-    public: "Públics", public_note: "No cal iniciar sessió",
-    member: "Membres", member_note: "Cal un compte de Catnet · registre amb codi d'invitació",
-    home: "Pàgina personal", home_desc: "Sobre shenxianovo: currículum, projectes i llista de karaoke",
-    status: "Estat", status_desc: "Disponibilitat dels serveis",
-    mado_desc: "Targetes d'imatge dinàmiques per a comptes de diverses plataformes",
-    id: "Compte", id_desc: "Inici de sessió únic, contrasenya i avatar",
-    monitor: "Monitoratge", monitor_desc: "Taulers de servidors i xarxa",
-    drive: "Drive", drive_desc: "Fitxers compartits",
-    koe_desc: "Reescriu textos amb l'estil de shenxianovo",
-    blog: "Blog", mail: "Correu",
+    tagline: "Tailnet personal amb unes quantes cosetes en marxa.",
+    public: "Públics",
+    member: "Membres", member_note: "Per invitació · DM per accedir",
+    home: "Web personal", home_desc: "Currículum, projectes i llista de karaoke",
+    status: "Estat", status_desc: "Disponibilitat dels nodes i serveis (Uptime Kuma)",
+    mado_desc: "Targetes dinàmiques per a perfils externs",
+    id: "Compte", id_desc: "Accés únic de Catnet (Casdoor)",
+    monitor: "Monitor", monitor_desc: "Mètriques de servidors i xarxa (Grafana)",
+    drive: "Drive", drive_desc: "Fitxers compartits i arxiu (OpenList)",
+    koe_desc: "Un model petit entrenat amb el meu historial de xats",
+    mail: "Correu",
   },
 };
 const LANGS = Object.keys(T);
@@ -326,6 +599,10 @@ for (const b of document.querySelectorAll(".lang button")) {
     apply(b.dataset.lang);
   });
 }
+document.querySelector("[data-switch-ca]")?.addEventListener("click", () => {
+  localStorage.setItem("lang", "ca");
+  apply("ca");
+});
 apply(pick());
 </script>
 </body>
